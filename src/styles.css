@@ -1,1 +1,63 @@
 /* You can add global styles to this file, and also import other style files */
+:root{
+	--bg:#f6f8fa;
+	--card:#ffffff;
+	--muted:#6c757d;
+	--primary:#0d6efd;
+	--radius:8px;
+	--container-max:1100px;
+}
+
+/* Base reset and typography */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+	margin:0;
+	font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	background:var(--bg);
+	color:#222;
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+}
+
+.container-custom{
+	max-width:var(--container-max);
+	margin:1.25rem auto;
+	padding:1rem;
+}
+
+/* Header / navbar tweaks to blend with Bootstrap classes already used */
+.navbar-brand{font-weight:600}
+.navbar{box-shadow:0 2px 6px rgba(16,24,40,.04)}
+
+/* Card */
+.card-custom{
+	background:var(--card);
+	border-radius:var(--radius);
+	padding:1rem;
+	box-shadow:0 4px 12px rgba(16,24,40,.06);
+}
+
+/* Tables */
+table.my-table{width:100%;border-collapse:collapse}
+table.my-table th, table.my-table td{padding:.6rem .75rem;border-bottom:1px solid #e9ecef}
+table.my-table thead th{background:transparent;text-align:left;color:var(--muted);font-size:.9rem}
+table.my-table tbody tr:hover{background:rgba(13,110,253,.04)}
+
+/* Forms */
+.form-control{padding:.5rem .6rem;border-radius:6px;border:1px solid #dfe3e8}
+.form-inline{display:flex;gap:.5rem;align-items:center}
+
+/* Buttons */
+.btn-primary-custom{background:var(--primary);color:#fff;border:none;padding:.45rem .8rem;border-radius:6px}
+.btn-light-custom{background:#f8f9fa;border:1px solid #e9ecef;color:#212529;padding:.35rem .7rem;border-radius:6px}
+
+/* Responsive tweaks */
+@media (max-width:768px){
+	.container-custom{padding:.5rem}
+	.navbar .container-fluid{padding-left:.5rem;padding-right:.5rem}
+}
+
+/* Small helper */
+.muted{color:var(--muted)}
+

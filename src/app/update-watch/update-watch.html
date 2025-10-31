@@ -1,0 +1,60 @@
+<div class="container">
+  <div>
+    <h2>Modifier une montre :</h2>
+  </div>
+
+  <form [formGroup]="myForm" (ngSubmit)="updatewatch()">
+
+    <div hidden>
+      <label>ID Watch</label>
+      <input type="text" formControlName="idwatch" class="form-control" />
+    </div>
+
+    <div class="col-sm-4">
+      <label>Nom Watch</label>
+      <input type="text" formControlName="nomwatch" class="form-control" />
+      <span *ngIf="myForm.get('nomwatch')?.hasError('required') && myForm.get('nomwatch')?.touched" class="text-danger">
+        Le nom est obligatoire !
+      </span>
+      <span *ngIf="myForm.get('nomwatch')?.hasError('minlength') && myForm.get('nomwatch')?.touched" class="text-danger">
+        Le nom doit contenir au moins 3 caractères !
+      </span>
+    </div>
+
+    <div class="col-sm-4">
+      <label>Prix Watch</label>
+      <input type="number" formControlName="prixwatch" class="form-control" />
+      <span *ngIf="myForm.get('prixwatch')?.hasError('required') && myForm.get('prixwatch')?.touched" class="text-danger">
+        Le prix est obligatoire !
+      </span>
+      <span *ngIf="myForm.get('prixwatch')?.hasError('min') && myForm.get('prixwatch')?.touched" class="text-danger">
+        Le prix doit être positif !
+      </span>
+    </div>
+
+    <div class="col-sm-4">
+      <label>Date création</label>
+      <input type="date" formControlName="dateCreation" class="form-control" />
+      <span *ngIf="myForm.get('dateCreation')?.hasError('required') && myForm.get('dateCreation')?.touched" class="text-danger">
+        La date est obligatoire !
+      </span>
+    </div>
+
+    <div class="col-sm-4">
+      <label>Marque</label>
+      <select class="form-control" formControlName="idmarque">
+        @for(marque of marques; track marque.idmarque){
+        <option [value]="marque.idmarque">{{ marque.nommarque }}</option>
+        }
+      </select>
+      <span *ngIf="myForm.get('idmarque')?.hasError('required') && myForm.get('idmarque')?.touched" class="text-danger">
+        La marque est obligatoire !
+      </span>
+    </div>
+
+    <div class="mt-3">
+      <button type="submit" class="btn btn-success" [disabled]="myForm.invalid">Modifier</button>
+    </div>
+
+  </form>
+</div>
